@@ -1,0 +1,17 @@
+<aside class="panel">
+  <h3>Actividad de clicks</h3>
+
+  <p class="vacio" *ngIf="(total$ | async) === 0">
+    Todavía no hay clicks registrados.
+  </p>
+
+  <ul>
+    <li *ngFor="let c of contadores$ | async" [attr.data-cy]="'contador-' + c.tag">
+      <span class="tag">{{ c.tag }}</span>
+      <strong class="valor">{{ c.valor }}</strong>
+    </li>
+  </ul>
+
+  <p class="total">Total: <strong data-cy="contador-total">{{ total$ | async }}</strong></p>
+  <button type="button" (click)="reiniciar()">Reiniciar</button>
+</aside>

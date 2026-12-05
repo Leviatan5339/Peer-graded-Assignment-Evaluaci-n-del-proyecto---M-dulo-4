@@ -1,0 +1,3 @@
+form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin-bottom: 2rem; }
+.campo { display: flex; flex-direction: column; gap: .25rem; min-width: 220px; flex: 1; }
+.error { color: #d9645c; font-size: .85rem; }

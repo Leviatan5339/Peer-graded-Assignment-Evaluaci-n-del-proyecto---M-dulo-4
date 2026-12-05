@@ -1,0 +1,16 @@
+<header class="encabezado">
+  <h1>{{ titulo }}</h1>
+  <nav class="menu">
+    <a routerLink="/home" routerLinkActive="activo" appTrackearClick data-trackear-tags="navegacion">Inicio</a>
+    <a routerLink="/mapa" routerLinkActive="activo" appTrackearClick data-trackear-tags="navegacion">Mapa</a>
+    <a routerLink="/protegido" routerLinkActive="activo" appTrackearClick data-trackear-tags="navegacion">Zona protegida</a>
+    <a *ngIf="!auth.isLoggedIn()" routerLink="/login" routerLinkActive="activo" appTrackearClick data-trackear-tags="navegacion">Iniciar sesión</a>
+    <button *ngIf="auth.isLoggedIn()" type="button" class="enlace" (click)="salir()">
+      Cerrar sesión ({{ auth.usuario }})
+    </button>
+  </nav>
+</header>
+
+<main class="contenedor">
+  <router-outlet></router-outlet>
+</main>

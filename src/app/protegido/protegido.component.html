@@ -1,0 +1,16 @@
+<section>
+  <h2>Zona protegida</h2>
+  <p>Solo ves esta página porque iniciaste sesión como <strong>{{ auth.usuario }}</strong>.</p>
+
+  <h3>Destinos guardados en Dexie (IndexedDB)</h3>
+
+  <p class="vacio" *ngIf="(guardados$ | async)?.length === 0">
+    Todavía no hay destinos guardados. Agrega uno desde Inicio.
+  </p>
+
+  <ul>
+    <li *ngFor="let d of guardados$ | async">
+      <strong>{{ d.nombre }}</strong> · {{ d.url }}
+    </li>
+  </ul>
+</section>

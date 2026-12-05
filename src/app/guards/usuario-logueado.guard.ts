@@ -1,0 +1,22 @@
+import { Injectable } from '@angular/core';
+import {
+  ActivatedRouteSnapshot,
+  CanActivate,
+  Router,
+  RouterStateSnapshot,
+  UrlTree
+} from '@angular/router';
+import { AuthService } from '../services/auth.service';
+
+// Guard que verifica, usando un servicio, si hay un usuario logueado
+@Injectable({ providedIn: 'root' })
+export class UsuarioLogueadoGuard implements CanActivate {
+  constructor(private auth: AuthService, private router: Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree {
+    if (this.auth.isLoggedIn()) {
+      return true;
+    }
+    return this.router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+  }
+}

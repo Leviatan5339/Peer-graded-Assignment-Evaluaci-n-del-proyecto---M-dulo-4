@@ -1,0 +1,14 @@
+.tarjeta {
+  background: #181b1f;
+  border: 1px solid #2c3138;
+  border-radius: .6rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.tarjeta h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; }
+.tarjeta a { color: #8fbf9f; font-size: .85rem; word-break: break-all; }
+.votos { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; }
+.contador { min-width: 2rem; text-align: center; font-weight: 600; }
+.eliminar { margin-left: auto; }

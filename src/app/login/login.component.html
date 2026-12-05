@@ -1,0 +1,25 @@
+<section class="login">
+  <h2>Iniciar sesión</h2>
+  <p class="pista">Demostración: usuario <strong>canek</strong>, clave <strong>1234</strong>.</p>
+
+  <form [formGroup]="fg" (ngSubmit)="entrar()" novalidate>
+    <div class="campo">
+      <label for="usuario">Usuario</label>
+      <input id="usuario" type="text" formControlName="usuario">
+      <div class="error" *ngIf="fg.controls['usuario'].hasError('required') && fg.controls['usuario'].touched">
+        El usuario es obligatorio.
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="clave">Clave</label>
+      <input id="clave" type="password" formControlName="clave">
+      <div class="error" *ngIf="fg.controls['clave'].hasError('required') && fg.controls['clave'].touched">
+        La clave es obligatoria.
+      </div>
+    </div>
+
+    <div class="error" *ngIf="error">Usuario o clave incorrectos.</div>
+    <button type="submit" appTrackearClick data-trackear-tags="login entrar">Entrar</button>
+  </form>
+</section>

@@ -1,0 +1,12 @@
+<article class="tarjeta" [@pulso]="destino.votes">
+  <h3>{{ destino.nombre }}</h3>
+  <a [href]="destino.url" target="_blank" rel="noopener">{{ destino.url }}</a>
+
+  <div class="votos">
+    <button type="button" appTrackearClick data-trackear-tags="votar negativo"
+            (click)="votarNegativo()" aria-label="Voto en contra">−</button>
+    <span class="contador" [@colorVoto]="destino.votes >= 0 ? 'positivo' : 'negativo'">{{ destino.votes }}</span>
+    <button type="button" appTrackearClick data-trackear-tags="votar positivo"
+            (click)="votarPositivo()" aria-label="Voto a favor">+</button>
+  </div>
+</article>

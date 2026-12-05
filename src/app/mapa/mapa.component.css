@@ -1,0 +1,17 @@
+mgl-map { display: block; height: 480px; border-radius: .6rem; overflow: hidden; }
+.marcador {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #8fbf9f;
+  border: 3px solid #0f1113;
+  cursor: pointer;
+}
+.pista { color: #9aa0a8; }
+.aviso {
+  background: #181b1f;
+  border: 1px solid #d9645c;
+  border-radius: .6rem;
+  padding: 1rem;
+}
+code { color: #8fbf9f; }

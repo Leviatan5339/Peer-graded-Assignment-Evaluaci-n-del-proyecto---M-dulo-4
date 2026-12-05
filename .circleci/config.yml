@@ -1,0 +1,49 @@
+version: 2.1
+
+jobs:
+  pruebas:
+    docker:
+      - image: cimg/node:22.12-browsers
+    steps:
+      - checkout
+
+      - restore_cache:
+          keys:
+            - dependencias-{{ checksum "package-lock.json" }}
+
+      - run:
+          name: Instalar dependencias
+          command: npm ci
+
+      - save_cache:
+          key: dependencias-{{ checksum "package-lock.json" }}
+          paths:
+            - ~/.npm
+            - ~/.cache/Cypress
+
+      - run:
+          name: Pruebas unitarias (Jasmine y Karma)
+          command: npx ng test --watch=false --karma-config=karma.conf.js --browsers=ChromeHeadlessCI
+
+      - run:
+          name: Levantar el API de Express
+          command: node api/server.js
+          background: true
+
+      - run:
+          name: Levantar la aplicación Angular
+          command: npx ng serve --port 4200
+          background: true
+
+      - run:
+          name: Esperar a que el API y Angular estén listos
+          command: npx wait-on --timeout 180000 http://localhost:3000/destinos http://localhost:4200
+
+      - run:
+          name: Pruebas end-to-end (Cypress)
+          command: npx cypress run
+
+workflows:
+  pruebas-automaticas:
+    jobs:
+      - pruebas

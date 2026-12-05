@@ -1,0 +1,25 @@
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+body {
+  margin: 0;
+  background: #0f1113;
+  color: #e8e6e1;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.encabezado { border-bottom: 1px solid #2c3138; padding: 1.5rem 1rem; }
+.encabezado h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; }
+.contenedor { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
+h2 { font-family: "Playfair Display", Georgia, serif; }
+input {
+  background: #0f1113; color: #e8e6e1; border: 1px solid #2c3138;
+  border-radius: .4rem; padding: .5rem;
+}
+input:focus { outline: 2px solid #8fbf9f; }
+label { color: #9aa0a8; font-size: .9rem; }
+button {
+  background: #8fbf9f; color: #0f1113; border: 0; border-radius: .4rem;
+  padding: .5rem .9rem; font-weight: 600; cursor: pointer;
+}
+
+/* El popup de Mapbox tiene fondo blanco: texto oscuro */
+.mapboxgl-popup-content { color: #0f1113; }

@@ -1,0 +1,26 @@
+<form [formGroup]="fg" (ngSubmit)="guardar()" novalidate>
+
+  <div class="campo">
+    <label for="nombre">Nombre</label>
+    <!-- Controles del formGroup vinculados a inputs de tipo texto -->
+    <input id="nombre" type="text" formControlName="nombre" placeholder="Ej. Izamal">
+
+    <div class="error" *ngIf="fg.controls['nombre'].hasError('required') && fg.controls['nombre'].touched">
+      El nombre es obligatorio.
+    </div>
+    <div class="error" *ngIf="fg.controls['nombre'].hasError('minLongNombre')">
+      El nombre debe tener al menos {{ minLongitud }} caracteres.
+    </div>
+  </div>
+
+  <div class="campo">
+    <label for="url">Enlace</label>
+    <input id="url" type="text" formControlName="url" placeholder="https://...">
+
+    <div class="error" *ngIf="fg.controls['url'].hasError('required') && fg.controls['url'].touched">
+      El enlace es obligatorio.
+    </div>
+  </div>
+
+  <button type="submit" appTrackearClick data-trackear-tags="formulario guardar">Guardar destino</button>
+</form>

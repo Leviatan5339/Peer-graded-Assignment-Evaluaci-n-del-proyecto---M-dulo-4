@@ -1,0 +1,28 @@
+﻿<section>
+  <h2>Mapa de destinos</h2>
+  <p class="pista">Haz clic en un marcador para ver su descripciÃ³n.</p>
+
+  <div class="aviso" *ngIf="!tokenValido">
+    Falta el token de Mapbox. Crea una cuenta gratuita en mapbox.com, copia tu token pÃºblico
+    (empieza con <code>pk.</code>) y pÃ©galo en <code>mapboxToken</code> dentro de
+    <code>src/app/app-config.ts</code>.
+  </div>
+
+  <mgl-map
+    *ngIf="tokenValido"
+    [accessToken]="token"
+    [style]="estilo"
+    [zoom]="zoom"
+    [center]="centro">
+
+    <mgl-marker *ngFor="let punto of puntos" [lngLat]="punto.lngLat">
+      <div class="marcador" appTrackearClick data-trackear-tags="mapa marcador"
+           [title]="punto.nombre" (click)="seleccionar(punto)"></div>
+    </mgl-marker>
+
+    <mgl-popup *ngIf="seleccionado" [lngLat]="seleccionado.lngLat" (popupClose)="seleccionado = null">
+      <strong>{{ seleccionado.nombre }}</strong>
+      <p>{{ seleccionado.descripcion }}</p>
+    </mgl-popup>
+  </mgl-map>
+</section>

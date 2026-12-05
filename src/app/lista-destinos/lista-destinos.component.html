@@ -1,0 +1,21 @@
+<section>
+  <h2>Agregar un destino</h2>
+
+  <app-form-destino (onItemAdded)="agregado($event)"></app-form-destino>
+
+  <h2>Mis destinos</h2>
+
+  <p class="vacio" *ngIf="(destinos$ | async)?.length === 0">
+    Todavía no hay destinos. Agrega el primero con el formulario.
+  </p>
+
+  <div class="lista">
+    <app-destino-viaje
+      *ngFor="let destino of destinos$ | async; trackBy: trackPorId"
+      [destino]="destino">
+    </app-destino-viaje>
+  </div>
+
+  <!-- Contadores de tracking tags, alimentados por Redux -->
+  <app-tracking-contadores></app-tracking-contadores>
+</section>

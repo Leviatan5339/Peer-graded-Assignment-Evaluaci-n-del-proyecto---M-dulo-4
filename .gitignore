@@ -1,0 +1,21 @@
+# Dependencias y compilados
+/node_modules
+/dist
+/out-tsc
+/tmp
+/.angular/cache
+.sass-cache/
+npm-debug.log
+yarn-error.log
+
+# Cypress
+/cypress/videos
+/cypress/screenshots
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.DS_Store
